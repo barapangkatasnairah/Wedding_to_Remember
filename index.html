@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful recounting of our unforgettable Muslim wedding day, celebrating love, faith, and family.">
+    <title>A Wedding to Remember</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Lato', sans-serif;
+            color: #444444;
+            background-color: #fdfcfc;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Main Background Container */
+        .hero-section {
+            background-image: url('Wedding.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; 
+            padding: 4rem 8%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sophisticated tone overlay ensures text readability over any photo pattern */
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.35) 100%);
+            z-index: 0;
+        }
+
+        /* Premium Editorial Card Design */
+        .blog-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 620px; 
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 4px; /* Crisp corners mimic formal invitation suites */
+            padding: 3.5rem 3rem;
+            box-shadow: 0 20px 50px rgba(140, 107, 101, 0.08);
+            
+            /* Structural Entrance Animation */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: elegantFadeIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.1s;
+        }
+
+        @keyframes elegantFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Luxury Wedding Typography Layout */
+        .wedding-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-accent {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #b2928c;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #70524d; /* Muted deep dusty rose */
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            font-weight: 400;
+            line-height: 1.3;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-style: italic;
+            color: #83615b;
+            font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Minimal Graphic Flourish Ornament */
+        h2::after {
+            content: "♦";
+            font-size: 0.6rem;
+            display: block;
+            color: #d8c4c1;
+            margin-top: 0.6rem;
+            letter-spacing: 0;
+            font-style: normal;
+        }
+
+        /* Content Text Formatting Engine */
+        p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 0; /* Handled via indent flow semantics */
+            color: #4a4a4a;
+            text-align: justify;
+            text-justify: inter-word;
+            text-indent: 2.5rem; /* Persistent dynamic paragraph indentation */
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Eliminates double spacer alignment issues on the very first node */
+        .text-content > p:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Consistent layout structure for paragraphs directly following headers */
+        h2 + p {
+            text-indent: 2.5rem;
+        }
+
+        /* Expandable Text Mask Structure */
+        .text-content {
+            max-height: 300px; 
+            overflow: hidden;
+            position: relative;
+            transition: max-height 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Blended Elegant Gradient Veil */
+        .text-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 110px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .text-content.expanded {
+            max-height: 3000px; /* Secure container capacity for entire asset map */
+        }
+
+        .text-content.expanded .text-fade {
+            opacity: 0; 
+        }
+
+        /* Minimalist Modern Button Design */
+        .read-more-btn {
+            display: block;
+            margin: 3rem auto 0 auto;
+            padding: 12px 45px;
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #70524d;
+            background-color: transparent;
+            border: 1px solid #bcaba8;
+            border-radius: 0; /* Editorial flat layout aesthetic */
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            min-height: 48px;
+        }
+
+        .read-more-btn:hover {
+            background-color: #70524d;
+            border-color: #70524d;
+            color: #ffffff;
+            letter-spacing: 4px;
+            box-shadow: 0 10px 20px rgba(112, 82, 77, 0.12);
+        }
+
+        .read-more-btn:focus-visible {
+            outline: 2px solid #b2928c;
+            outline-offset: 3px;
+        }
+
+        /* -------------------------------------------------------------
+           ADAPTIVE VIEWPORT ENGINE (Responsive Breakpoints)
+           ------------------------------------------------------------- */
+
+        /* Laptop & Large Tablet Displays (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            .hero-section {
+                padding: 4rem 4%;
+                justify-content: center; 
+            }
+            .blog-card {
+                padding: 3rem 2.5rem;
+                max-width: 580px;
+            }
+            p {
+                font-size: 1.02rem;
+                text-indent: 2.2rem;
+            }
+        }
+
+        /* Medium & Small Tablets (max-width: 768px) */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2.5rem 20px;
+            }
+            .blog-card {
+                padding: 3rem 2rem;
+                max-width: 100%;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            }
+            p {
+                text-indent: 2rem;
+                line-height: 1.85;
+            }
+        }
+
+        /* Mobile Handsets (max-width: 480px) */
+        @media (max-width: 480px) {
+            .hero-section {
+                padding: 10px;
+                align-items: flex-end; /* Prioritizes portrait background scaling */
+                background-attachment: scroll; /* Eliminates visual lag on iOS WebKit */
+            }
+            .hero-section::before {
+                background: linear-gradient(to bottom, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.7) 100%);
+            }
+            .blog-card {
+                padding: 2.5rem 1.25rem;
+                border-radius: 8px;
+                max-height: 88vh; 
+                overflow-y: auto; 
+            }
+            h1 {
+                font-size: 1.65rem;
+            }
+            p {
+                font-size: 0.98rem;
+                text-indent: 1.8rem; /* Keeps readable custom indent scaling on small frames */
+                line-height: 1.75;
+            }
+            .text-content {
+                max-height: 220px; 
+            }
+            .read-more-btn {
+                margin-top: 2rem;
+                width: 100%; /* Optimization for finger tapping targets on mini arrays */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="hero-section">
+        <article class="blog-card">
+            <header class="wedding-header">
+                <span class="header-accent">The Celebration of</span>
+                <h1>A Wedding to Remember<br>Our Special Day</h1>
+            </header>
+            
+            <div class="text-content" id="weddingText" aria-live="polite">
+                <p>A wedding is one of the most meaningful events in a person’s life because it symbolizes love, unity, and commitment between two people. In Islam, marriage is considered sacred and important because it strengthens not only the relationship of the couple but also their faith and family bond. On January 04, 2026, we celebrated our Muslim wedding together with our family, relatives, and friends. It was a day filled with happiness, love, prayers, and unforgettable memories.</p>
+
+                <h2>Our Muslim Wedding Experience</h2>
+                <p>Our wedding celebration was simple yet elegant. We both wore white outfits which symbolized purity, peace, and sincerity. The venue was beautifully decorated with flowers and soft colors that created a warm and joyful atmosphere. Seeing everyone gathered to witness our union made us feel blessed and grateful.</p>
+                <p>During the ceremony, we felt nervous but excited because it marked the beginning of our new life together as husband and wife. Our families gave their support, prayers, and advice which made the event even more special. We also took pictures together to preserve the memories of our wedding day.</p>
+                <p>As Muslims, our wedding was not only about celebration but also about commitment under the guidance of Allah. Marriage in Islam teaches couples to love, respect, support, and remain faithful to each other through all challenges in life.</p>
+
+                <h2>Lessons and Realizations</h2>
+                <p>Our Muslim wedding taught us that marriage is not only about romance and happiness. It also comes with responsibilities, patience, trust, and understanding. Love becomes stronger when couples help each other grow emotionally, mentally, and spiritually.</p>
+                <p>We realized that communication and faith are important in building a strong and peaceful marriage. Respecting one another and keeping Allah at the center of the relationship can help couples overcome difficulties and strengthen their bond.</p>
+
+                <h2>A Beautiful Conclusion</h2>
+                <p>Our Muslim wedding on January 04, 2026, became one of the most unforgettable moments of our lives. It was not only a celebration of love but also a reminder of the importance of faith, commitment, and family. This experience inspired us to continue our journey together with love, patience, respect, and trust. We hope to build a happy and successful married life guided by Allah and supported by the people we love.</p>
+                
+                <div class="text-fade"></div>
+            </div>
+
+            <button class="read-more-btn" id="toggleBtn" aria-expanded="false" aria-controls="weddingText">
+                Read More
+            </button>
+        </article>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textContainer = document.getElementById('weddingText');
+            const toggleBtn = document.getElementById('toggleBtn');
+
+            toggleBtn.addEventListener('click', function() {
+                const isExpanded = textContainer.classList.toggle('expanded');
+                toggleBtn.setAttribute('aria-expanded', isExpanded);
+                
+                if (isExpanded) {
+                    toggleBtn.textContent = 'Read Less';
+                } else {
+                    toggleBtn.textContent = 'Read More';
+                    const card = document.querySelector('.blog-card');
+                    if (window.innerWidth <= 480) {
+                        card.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
